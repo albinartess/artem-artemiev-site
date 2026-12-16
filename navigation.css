@@ -1,0 +1,56 @@
+html {scroll-padding-top:90px}
+body {overflow-x:clip}
+.topbar {position:sticky;top:0;background:#141714;color:#fafaf5;z-index:20;border-bottom:1px solid #ffffff20}
+.topbar-inner,#primary-menu {display:flex;align-items:center;gap:clamp(16px,2vw,38px)}
+.topbar-inner {min-height:76px}
+.topbar .brand {margin-right:auto}
+.contact-link {order:2;color:var(--lime)}
+.menu-toggle {display:none;color:var(--lime);font:inherit;padding:0;border:0;background:none;cursor:pointer}
+#primary-menu a,.contact-link {display:flex;align-items:center;min-height:44px;font-size:15px}
+#primary-menu a:is(:hover,[aria-current]),.app-list a:hover strong {color:var(--lime)}
+.topbar a:hover,.article-pair a:hover,.work-links a:hover {text-decoration:underline;text-underline-offset:5px}
+.reading {overflow-wrap:anywhere}
+.diary-feature.wrap {display:flex;flex-direction:row-reverse;justify-content:center;text-align:left;gap:28px;padding:12px 8px;margin:22px auto 36px}
+.diary-feature>.diary-orbit {width:128px}
+.diary-copy h2 {font-size:42px}
+.diary-link {font-size:16px;margin-top:8px}
+.hero-copy .hello {font-size:18px;color:var(--lime);margin:0 0 14px}
+.hero-copy h1 {font-size:clamp(64px,8vw,126px);line-height:.98;margin:0}
+.hero-copy .lead {font-size:clamp(17px,1.5vw,22px);line-height:1.45;margin:20px 0}
+.hero-copy .actions {margin:0;gap:18px;font-size:16px}
+.hero-copy .actions a {display:inline-flex;align-items:center;min-height:48px}
+.work-links {display:flex;flex-wrap:wrap;gap:12px 36px;color:var(--lime)}
+.work-links a {padding-block:14px}
+.sites-grid.home-sites,.article-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.home-sites .site-card:nth-child(n) {display:block}
+.app-list a {display:grid;align-items:center;grid-template-columns:30% 1fr auto;gap:18px;border-top:1px solid #ffffff38;padding:24px 0}
+.app-list strong,.article-pair h3 {font-size:clamp(22px,2vw,32px);line-height:1.2}
+.app-list span {color:var(--muted);line-height:1.5}
+.app-list b {color:var(--lime);font-size:24px}
+.latest {padding-bottom:80px}
+.article-pair {margin:32px 0}
+.drawing {width:100%;display:block;aspect-ratio:2.1;object-fit:cover;margin-bottom:18px}
+@media(max-width:960px){
+  .topbar-inner {min-height:68px;flex-wrap:wrap;font-size:15px}
+  .menu-toggle:not([hidden]) {display:block;min-height:44px;order:3}
+  #primary-menu {order:4;flex:0 0 100%;flex-direction:column;align-items:stretch;gap:0;max-height:70vh;overflow:auto;padding-bottom:12px}
+  .menu-toggle:not([hidden]) ~ #primary-menu {position:absolute;top:100%;left:0;padding:8px 6% 18px;background:#141714;box-shadow:0 16px 24px #0004;width:100%}
+  .menu-toggle:not([hidden])[aria-expanded=false] ~ #primary-menu {display:none}
+  #primary-menu a {border-top:1px solid #ffffff20}
+}
+@media(max-width:700px){
+  .diary-feature.wrap {gap:4vw;margin:16px auto 34px}
+  .diary-feature>.diary-orbit {width:min(25vw,98px)}
+  .diary-copy h2 {font-size:min(7.4vw,29px)}
+  .diary-copy .diary-link {font-size:min(3.35vw,13px)}
+  .hero-copy .hello {font-size:min(3.6vw,14px)}
+  .hero-copy h1 {font-size:min(16.4vw,64px)}
+  .hero-copy .actions {font-size:14px;gap:8px 16px;flex-wrap:wrap}
+  .hero-copy .button {padding:0 16px;font-size:14px}
+  .hero-grid {gap:26px}
+  .sites-grid.home-sites,.article-pair {grid-template-columns:1fr}
+  .app-list a {grid-template-columns:1fr auto;gap:8px}
+  .app-list b {grid-column:2;grid-row:1}
+  .app-list span {grid-column:1/-1}
+  .work-links {gap:0}
+}

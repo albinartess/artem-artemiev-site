@@ -18,6 +18,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#141714">
   <title>Артем Артемьев — инженер, автор приложений, человек в движении</title>
+  <link rel="canonical" href="https://artem-artemev.ru/">
   <meta name="description" content="Проектирование и перепланировки, собственные приложения, бег и моржевание. Личный сайт Артема Артемьева: проекты, Telegram и контакты.">
   <meta property="og:title" content="Артем Артемьев — всегда в движении">
   <meta property="og:description" content="Проектирую. Создаю приложения. Бегаю. Каждую субботу — в холодную воду. Давай знакомиться.">
@@ -26,47 +27,63 @@
   <link rel="stylesheet" href="portfolio.css?v=20261031">
   <link rel="stylesheet" href="engineering.css?v=20261031">
   <script src="app.js" defer></script>
+  <link rel="stylesheet" href="navigation.css">
+  <script src="navigation.js" defer></script>
 </head>
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/113706061" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <a class="skip" href="#main">К содержимому</a>
-<header class="header wrap">
-  <a class="brand" href="#" aria-label="Артем Артемьев, в начало">АА<span>↗</span></a>
-  <nav aria-label="Главная навигация"><a href="#about">Обо мне</a><a href="#projects">Приложения</a><a href="sites.html">Сайты</a><a href="engineering.html">Объекты</a><a href="#life">Вне работы</a><a href="articles.html">Мои статьи</a><a href="#contact">Контакты ↗</a></nav>
-  <span class="location"><i></i> Иркутск · Байкал · Мир</span>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="Артем Артемьев — главная">АА<span>↗</span></a>
+    <a class="contact-link" href="#contact">Связаться</a>
+    <button class="menu-toggle" type="button" aria-controls="primary-menu" aria-expanded="false" hidden>Меню ☰</button>
+    <nav id="primary-menu" aria-label="Главная навигация">
+      <a href="#about">Обо мне</a>
+      <a href="engineering.html">Объекты</a>
+      <a href="sites.html">Сайты</a>
+      <a href="#projects">Приложения</a>
+      <a href="articles.html">Мои статьи</a>
+      <a href="#life">Вне работы</a>
+    </nav>
+  </div>
 </header>
 <main id="main">
   <a class="diary-feature wrap" href="https://dnevnik-uspeha.ru/landing.html" target="_blank" rel="noopener noreferrer">
     <div class="diary-copy">
       <h2>Дневник <i>успеха</i></h2>
-      <p>Что сегодня получилось? Запиши три успеха дня и собери свою коллекцию золотых монет.</p>
-      <span class="diary-link">Посмотреть дневник ↗</span>
+
+      <span class="diary-link">Посмотреть приложение ↗</span>
     </div>
     <span class="diary-orbit"><img src="assets/diary-today.webp" alt="Три золотые монеты вокруг счётчика успехов за день" width="786" height="1746"></span>
   </a>
   <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="eyebrow"><span>ИНЖЕНЕР / СОЗДАТЕЛЬ / ИССЛЕДОВАТЕЛЬ</span><span class="index">ЛИЧНОЕ ПРОСТРАНСТВО — 01</span></div>
+
     <div class="hero-grid">
-      <div class="hero-copy"><p class="hello">Привет, я Артем Артемьев.</p><h1 id="hero-title">Всегда<br>в <span class="serif">движении.</span><span class="asterisk" aria-hidden="true">✳</span></h1><p class="lead">Проектирую инженерные системы.<br>Создаю приложения с ИИ.<br>А по субботам — в холодную воду.</p><div class="actions"><a class="button lime" href="#contact">Давай знакомиться <span>↗</span></a><a class="text-link" href="https://t.me/Pro_artemev" target="_blank" rel="noopener noreferrer">Мой Telegram ↗</a></div></div>
+      <div class="hero-copy">
+        <p class="hello">Инженер-проектировщик · Иркутск</p>
+        <h1 id="hero-title">Артем<br><span class="serif">Артемьев</span></h1>
+        <p class="lead">Проектирую инженерные сети и сопровождаю проекты в экспертизе. Создаю сайты и приложения.</p>
+        <div class="actions"><a class="button lime" href="#contact">Обсудить проект ↗</a><a href="engineering.html">95 объектов →</a></div>
+      </div>
       <figure class="hero-photo"><img src="assets/portrait.jpg" alt="Артем Артемьев на прогулке на улице" fetchpriority="high"><figcaption><span>В жизни интереснее,<br>чем в описании профиля.</span><span class="photo-arrow" aria-hidden="true">↗</span></figcaption><div class="photo-sticker">БОЛЬШЕ ДЕЛАТЬ.<br>БОЛЬШЕ ЖИТЬ.</div></figure>
     </div>
-    <div class="hero-bottom"><span>Инженерный подход. Живой интерес.</span><a href="#about">Листай, познакомимся ближе ↓</a></div>
+
   </section>
-  <div class="ribbon" aria-hidden="true"><div>ПРОЕКТИРУЮ <span>↗</span> СОЗДАЮ <span>✳</span> БЕГУ <span>↗</span> ОКУНАЮСЬ <span>✳</span> ИДУ В ГОРЫ <span>↗</span> ПРОЕКТИРУЮ <span>✳</span></div></div>
+
   <section id="about" class="section wrap about">
     <div class="section-label">01 / ПОЗНАКОМИМСЯ</div>
-    <div><h2>Системы — в работе.<br><span class="muted">Свобода — в жизни.</span></h2><div class="about-text"><p>Более 25 лет проектирую здания, сооружения и инженерные системы. Основное направление — водоснабжение и канализация. Помогаю разработать и согласовать перепланировку квартиры.</p><p>Создаю и тестирую приложения и ИИ-агентов. Начинаю с задачи: что упростить, рассчитать или автоматизировать.</p><p>А за пределами экрана — бег, гиря, холодная вода и горы. Люблю, когда есть и дело, и силы на всё остальное.</p></div><div class="stats"><div><strong>25+</strong><span>лет в проектировании</span></div><div><strong>5</strong><span>приложений ниже</span></div><div><strong>Сб</strong><span>мой день моржевания</span></div></div></div>
+    <div><h2>Всегда <span class="serif">в движении.</span></h2><div class="about-text"><p>Более 25 лет проектирую здания, сооружения и инженерные системы. Основное направление — водоснабжение и канализация. Помогаю разработать и согласовать перепланировку квартиры.</p><p>Создаю и тестирую приложения и ИИ-агентов. Начинаю с задачи: что упростить, рассчитать или автоматизировать.</p><p>А за пределами экрана — бег, гиря, холодная вода и горы. Люблю, когда есть и дело, и силы на всё остальное.</p></div><div class="stats"><div><strong>25+</strong><span>лет в проектировании</span></div><div><strong>200+</strong><span>объектов за всю практику</span></div><div><strong>95</strong><span>в списке с 2018 года</span></div></div></div>
   </section>
   <section class="services wrap" aria-label="С чем можно обратиться">
     <a href="#contact"><span class="small">01</span><h3>Проектирование<br>и перепланировки</h3><p>Здания, сооружения, водоснабжение и канализация. Обсудим твою задачу и исходные данные.</p><span class="service-link">Обсудить задачу ↗</span></a>
-    <a href="#contact"><span class="small">02</span><h3>Приложения<br>и ИИ-агенты</h3><p>Есть идея инструмента или рутина, которую хочется упростить? Давай разберём, что можно сделать.</p><span class="service-link">Рассказать об идее ↗</span></a>
+    <a href="#contact"><span class="small">02</span><h3>Сайты, приложения<br>и ИИ-агенты</h3><p>Есть идея инструмента или рутина, которую хочется упростить? Давай разберём, что можно сделать.</p><span class="service-link">Рассказать об идее ↗</span></a>
     <a href="#contact"><span class="small">03</span><h3>Знакомства<br>и партнёрство</h3><p>Открыт к взаимным рекомендациям и сотрудничеству. Развиваю партнёрский бизнес в сфере туризма.</p><span class="service-link">Познакомиться ↗</span></a>
   </section>
-  <section id="engineering-reference" class="engineering-reference wrap" aria-labelledby="reference-home-title"><div class="reference-home-copy"><div class="section-label">ИНЖЕНЕРНЫЕ СИСТЕМЫ / ВЫПОЛНЕННЫЕ РАБОТЫ</div><h2 id="reference-home-title">За каждым проектом —<br><span class="serif">конкретный объект.</span></h2><p>Медицинские центры, промышленные предприятия, жилые здания и инженерные сети. Более 200 объектов за годы работы, из них 95 — в референс-листе с 2018 года.</p><div class="reference-disciplines" aria-label="Направления проектирования"><span>МГ</span><span>ТГ</span><span>ВК</span><span>НВК</span><span>ВПВ</span></div><a class="button lime reference-home-link" href="engineering.html">Референс-лист по разработке инженерных систем с 2018 года <span>↗</span></a></div><div class="reference-home-art" aria-hidden="true"><span>ИНЖЕНЕРНАЯ ПРАКТИКА</span><strong>95<small>ОБЪЕКТОВ В РЕФЕРЕНС-ЛИСТЕ</small></strong><div class="reference-route"><i></i><i></i><i></i><i></i><i></i></div><div class="reference-home-years"><span>2018</span><span>2026</span></div></div></section>
-  <section id="apartment" class="apartment wrap" aria-labelledby="apartment-title">
-    <div class="apartment-copy"><div class="section-label">ПЕРЕПЛАНИРОВКА КВАРТИР / ИРКУТСК</div><h2 id="apartment-title">Квартира —<br><span class="serif">под твою жизнь.</span></h2><p>Хочешь изменить планировку или узаконить уже сделанные изменения? Помогаю с проектом и согласованием перепланировки квартиры.</p><div class="apartment-topics"><span>Проект перепланировки</span><span>Согласование</span><span>Узаконивание</span></div><a class="button lime" href="https://plan38.ru/" target="_blank" rel="noopener noreferrer">Подробнее на plan38.ru <span>↗</span></a></div>
-    <div class="apartment-drawing" aria-hidden="true"><span>ОТ ИДЕИ — К ПЛАНУ</span><svg viewBox="0 0 400 330" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M55 50H345V280H230M185 280H55V50" stroke="currentColor" stroke-width="7"/><path d="M210 50V140M210 185V280M55 165H140M180 165H345" stroke="currentColor" stroke-width="5"/><path d="M210 140A45 45 0 0 1 255 185H210M140 165V125A40 40 0 0 1 180 165M185 280V235A45 45 0 0 1 230 280" stroke="currentColor" stroke-width="1.5" opacity=".6"/><path d="M35 50V280M26 50H44M26 280H44M55 310H345M55 301V319M345 301V319" stroke="currentColor" stroke-width="1" opacity=".45"/><path d="M88 85H165V124H88V85ZM247 85H308V130H247V85ZM88 200H160V250H88V200ZM247 203H310V250H247V203Z" stroke="currentColor" stroke-width="1.5" opacity=".35"/></svg><small>Сначала обсудим идею. Потом — стены.</small></div>
-  </section>
+  <div class="work-links wrap">
+    <a id="engineering-reference" href="engineering.html">Инженерные проекты с 2018 года ↗</a>
+    <a id="apartment" href="https://plan38.ru/" target="_blank" rel="noopener noreferrer">Перепланировка квартир в Иркутске · plan38.ru ↗</a>
+  </div>
   <section id="websites" class="websites-section wrap" aria-labelledby="websites-title">
  <div class="section-top"><div><div class="section-label">ВЕБ-ПОРТФОЛИО / МОИ РАБОТЫ</div><h2 id="websites-title">Идеи, у которых<br>есть <span class="serif">свой адрес.</span></h2></div><div class="websites-intro"><p>Сайты для бизнеса, личных проектов и сообществ.<br>Описание каждой работы, снимок сайта и прямая ссылка.</p><a class="text-link" href="sites.html">Все 8 сайтов ↗</a></div></div>
  <div class="sites-grid home-sites"><article class="site-card" data-kind="app" style="--site-accent:#d9bd7c">
@@ -101,23 +118,20 @@
  <div class="site-meta"><span>04 / Услуги</span></div>
  <h3><a href="https://burenie38.ru/" target="_blank" rel="noopener noreferrer">Иркутскбурение<span aria-hidden="true">↗</span></a></h3><p>Сайт компании по бурению скважин: услуги, объекты и расчёт стоимости.</p>
  </article></div>
- <div class="websites-bottom"><span>Каждый проект можно открыть и посмотреть.</span><a class="button lime" href="sites.html">Посмотреть все наработки <span>↗</span></a></div>
+
  </section>
   <section id="projects" class="section wrap projects">
     <div class="section-top"><div><div class="section-label">02 / СДЕЛАНО МНОЙ</div><h2>Из идеи —<br>в <span class="serif">приложение.</span></h2></div><p>Небольшие инструменты для реальных задач.<br>Открывай в браузере и пробуй.</p></div>
-    <div class="project-grid">
-      <a class="project" href="https://dnevnik-uspeha.ru/landing.html" target="_blank" rel="noopener noreferrer">
-        <div class="project-art diary-art"><span class="diary-orbit"><img src="assets/diary-today.webp" alt="Три золотые монеты вокруг счётчика успехов за день" width="786" height="1746"></span></div>
-        <div class="project-title"><h3>Дневник успеха</h3><span>01 / ЛИЧНЫЙ ДНЕВНИК</span></div>
-        <p>Записывай три успеха дня и возвращайся к ним, чтобы видеть, как ты движешься к своим целям.</p>
-        <span class="open-project">Подробнее о дневнике ↗</span>
-      </a>
-      <a class="project" href="https://albinartess.github.io/girya-training-journal/dist/#" target="_blank" rel="noopener noreferrer"><div class="project-art kettlebell"><span class="art-label">ТРЕНИРОВКИ / ДНЕВНИК</span><div class="bell"><div></div><b>16</b></div><span class="art-bottom">ЕЩЁ ОДИН ПОДХОД.</span><span class="round-arrow">↗</span></div><div class="project-title"><h3>ГИРЯ</h3><span>02 / СПОРТ</span></div><p>Дневник тренировок с гирями: подходы, нагрузка и прогресс в одном месте.</p><span class="open-project">Открыть приложение ↗</span></a>
-      <a class="project" href="https://albinartess.github.io/po-vkusu/" target="_blank" rel="noopener noreferrer"><div class="project-art recipes"><span class="art-label">ЛИЧНАЯ КНИГА РЕЦЕПТОВ</span><div class="plate"><span>по<br><i>вкусу.</i></span></div><span class="art-bottom">СОХРАНИТЬ. ПРИГОТОВИТЬ. ПОВТОРИТЬ.</span><span class="round-arrow">↗</span></div><div class="project-title"><h3>По вкусу</h3><span>03 / НА КАЖДЫЙ ДЕНЬ</span></div><p>Своя книга рецептов, к которой удобно возвращаться, когда решаешь, что приготовить.</p><span class="open-project">Открыть приложение ↗</span></a>
-      <a class="project" href="https://albinartess.github.io/vk-calculator/" target="_blank" rel="noopener noreferrer"><div class="project-art calculator"><span class="art-label">ИНЖЕНЕРНЫЙ ИНСТРУМЕНТ</span><div class="calc-visual"><span>Q = q × N</span><div class="pipes"><i></i><i></i><i></i><i></i></div><small>ВОДОПОТРЕБЛЕНИЕ / РАСЧЁТ</small></div><span class="art-bottom">РАСЧЁТ ВОДОПОТРЕБЛЕНИЯ.</span><span class="round-arrow">↗</span></div><div class="project-title"><h3>Калькулятор ВК</h3><span>04 / ИНЖЕНЕРИЯ</span></div><p>Расчёт водопотребления. Инструмент, который вырос из моей основной работы.</p><span class="open-project">Открыть приложение ↗</span></a>
-      <a class="project" href="https://albinartess.github.io/Zmeyka/" target="_blank" rel="noopener noreferrer"><div class="project-art snake"><span class="art-label">ПЯТЬ МИНУТ НА ПЕРЕЗАГРУЗКУ</span><div class="snake-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div><span class="art-bottom">ЗНАКОМАЯ ИГРА. НОВЫЙ РЕКОРД.</span><span class="round-arrow">↗</span></div><div class="project-title"><h3>Змейка</h3><span>05 / ПОИГРАТЬ</span></div><p>Классическая аркада в браузере. Когда хочется ненадолго переключиться.</p><span class="open-project">Запустить игру ↗</span></a>
-
-    </div>
+    <div class="app-list"><a href="https://dnevnik-uspeha.ru/landing.html" target="_blank" rel="noopener noreferrer"><strong>Дневник успеха</strong><span>Записывай три успеха дня и возвращайся к ним, чтобы видеть, как ты движешься к своим целям.</span><b aria-hidden="true">↗</b></a>
+<a href="https://albinartess.github.io/girya-training-journal/dist/#" target="_blank" rel="noopener noreferrer"><strong>ГИРЯ</strong><span>Дневник тренировок с гирями: подходы, нагрузка и прогресс в одном месте.</span><b aria-hidden="true">↗</b></a>
+<a href="https://albinartess.github.io/po-vkusu/" target="_blank" rel="noopener noreferrer"><strong>По вкусу</strong><span>Своя книга рецептов, к которой удобно возвращаться, когда решаешь, что приготовить.</span><b aria-hidden="true">↗</b></a>
+<a href="https://albinartess.github.io/vk-calculator/" target="_blank" rel="noopener noreferrer"><strong>Калькулятор ВК</strong><span>Расчёт водопотребления. Инструмент, который вырос из моей основной работы.</span><b aria-hidden="true">↗</b></a>
+<a href="https://albinartess.github.io/Zmeyka/" target="_blank" rel="noopener noreferrer"><strong>Змейка</strong><span>Классическая аркада в браузере. Когда хочется ненадолго переключиться.</span><b aria-hidden="true">↗</b></a></div></section>
+  <section class="latest wrap" aria-labelledby="latest-title">
+    <h2 id="latest-title">Мои статьи</h2>
+    <div class="article-pair"><a href="autocad-vyhod-iz-vidovogo-ekrana.html"><img class="drawing" src="assets/autocad-viewport-plan.png" loading="lazy" alt=""><h3>Как выйти из видового экрана на листе в AutoCAD, если затабарились в модели</h3></a>
+<a href="autocad-povorot-vida.html"><img class="drawing" src="assets/autocad-model-layout.png" loading="lazy" alt=""><h3>Как повернуть вид в видовом экране AutoCAD, сохранив координаты топоосновы</h3></a></div>
+    <a class="text-link" href="articles.html">Все статьи ↗</a>
   </section>
   <section id="life" class="life">
     <div class="wrap"><div class="section-top"><div><div class="section-label">03 / ВНЕ РАБОТЫ</div><h2>Жизнь за пределами<br><span class="serif">рабочего стола.</span></h2></div><span class="life-note">И это хорошо ↗</span></div>
