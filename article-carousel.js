@@ -13,15 +13,14 @@
   if (slides.length < 2) return;
 
   const media = matchMedia('(prefers-reduced-motion: reduce)');
-  const delay = 3000;
+  const delay = 1000;
   let index = 0;
   let timer = 0;
   let idle = 0;
   let programmatic = false;
   let pauseByChoice = media.matches;
   let keyboardFocus = false;
-  let hovered = false;
-  let touching = false;
+  let activePointer = null;
 
   function setCurrent(n) {
     index = n;
@@ -42,7 +41,7 @@
   function restart() {
     clearTimeout(timer);
     timer = 0;
-    if (pauseByChoice || keyboardFocus || hovered || touching || document.hidden) return;
+    if (pauseByChoice || keyboardFocus || activePointer !== null || document.hidden) return;
     timer = setTimeout(() => turn(index + 1), delay);
   }
   function finishScroll() {
@@ -84,31 +83,24 @@
     e.preventDefault();
     turn(targets[e.key], true);
   });
-  root.addEventListener('pointerenter', e => {
-    if (e.pointerType === 'touch') return;
-    hovered = true;
-    restart();
-  });
-  root.addEventListener('pointerleave', e => {
-    if (e.pointerType === 'touch') return;
-    hovered = false;
-    restart();
-  });
-  root.addEventListener('focusin', () => { keyboardFocus = true; restart(); });
-  root.addEventListener('focusout', () => queueMicrotask(() => {
-    keyboardFocus = root.contains(document.activeElement);
-    restart();
-  }));
-  function release(e) {
-    if (e.pointerType !== 'touch') return;
-    touching = false;
-    postponeFinish();
+  function syncFocus() {
+    const active = document.activeElement;
+    keyboardFocus = root.contains(active) && active.matches(':focus-visible');
     restart();
   }
+  root.addEventListener('focusin', syncFocus);
+  root.addEventListener('focusout', () => queueMicrotask(syncFocus));
+  root.addEventListener('keydown', syncFocus);
+  function release(e) {
+    if (e.pointerId !== activePointer) return;
+    activePointer = null;
+    if (e.pointerType === 'touch') postponeFinish();
+    syncFocus();
+  }
   track.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'touch') return;
-    touching = true;
-    programmatic = false;
+    if (activePointer !== null) return;
+    activePointer = e.pointerId;
+    if (e.pointerType === 'touch') programmatic = false;
     restart();
   });
   window.addEventListener('pointerup', release, { passive: true });
