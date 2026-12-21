@@ -22,3 +22,17 @@
 .essay-cover figcaption { margin-top: .5rem; color: var(--muted); font-size: .9rem; line-height: 1.5; }
 .article-thumb { width: min(100%, 28rem); aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: .85rem; }
 .article-thumb--portrait { object-position: center 26%; }
+
+/* Diary series index. Existing article cards are not affected. */
+.diary-series-nav { display:flex; flex-wrap:wrap; gap:.45rem; margin:1.15rem 0 2.2rem; }
+.reading .diary-series-nav a { display:inline-flex; align-items:center; min-height:2.75rem; padding:.4rem .8rem; border:1px solid var(--line); border-radius:1.4rem; text-decoration:none; }
+.diary-series-group { scroll-margin-block-start:5rem; }
+.diary-series-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.15rem; }
+.diary-series-card { min-width:0; border:1px solid var(--line); border-radius:.65rem; overflow:hidden; }
+.reading .diary-series-card a { color:inherit; display:block; height:100%; text-decoration:none; }
+.diary-series-card a:focus-visible { outline-offset:-4px; }
+.diary-series-card a:hover h3 { color:var(--lime); }
+.diary-series-card img { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; background:var(--line); }
+.diary-series-card h3 { margin:.8rem 1rem .25rem; font:500 clamp(1.15rem,2.4vw,1.49rem)/1.2 Georgia,serif; overflow-wrap:anywhere; }
+.reading .diary-series-card p { margin:.4rem 1rem .95rem; font-size:.94rem; line-height:1.45; color:var(--muted); overflow-wrap:anywhere; }
+@media(max-width:600px){ .diary-series-grid { grid-template-columns:1fr; } }
