@@ -18,3 +18,8 @@
 .hydro-site-card .site-shot img{object-fit:contain;object-position:center}
 @media(max-width:700px){.hydro-banner.wrap{padding:10px 12px;gap:10px;margin-bottom:20px;min-height:74px}.hydro-logo{width:38px;height:38px}.hydro-banner-image{display:none}.hydro-banner-action{font-size:0}.hydro-banner-action span{font-size:22px}.hydro-banner-copy strong{font-size:clamp(16px,4.2vw,21px)}.hydro-banner-copy>span:last-child{font-size:11px}.hydro-kicker{font-size:9px!important;letter-spacing:.5px}}
 @media(prefers-reduced-motion:reduce){.hydro-banner{transition:none}}
+
+/* Alternative design concepts within one project card. */
+.site-variant-links{display:flex;flex-wrap:wrap;gap:7px 12px;margin-top:12px}
+.site-variant-links a{font-size:12px;padding:8px 11px;border:1px solid var(--line);border-radius:5px;color:var(--ink);line-height:1.35}
+.site-variant-links a:hover,.site-variant-links a:focus-visible{color:var(--site-accent);border-color:var(--site-accent)}
