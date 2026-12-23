@@ -3,3 +3,18 @@
 @media(max-width:700px){.websites-section{padding-top:65px}.sites-grid,.home-sites{grid-template-columns:minmax(0,1fr);gap:35px}.home-sites .site-card:last-child{display:block}.websites-bottom{align-items:start;flex-direction:column;gap:20px}.websites-intro p{font-size:13px;margin-top:24px}.site-preview{border-radius:5px}.browser-strip{padding:10px 12px;gap:10px;font-size:9px}.site-card h3{font-size:25px}.site-card>p{font-size:13px}.preview-open{opacity:1;transform:none;padding:6px 9px;font-size:9px;bottom:12px;right:12px}.portfolio-heading{display:block}.portfolio-heading h1{font-size:clamp(39px,10vw,61px);letter-spacing:-2px;margin:0 0 27px}.portfolio-count{font-size:46px;display:flex;align-items:center;gap:18px;text-align:left;letter-spacing:-2px;margin:0 0 30px}.portfolio-count>span{margin:0;font-size:8px;letter-spacing:1px}.portfolio-hero{padding:38px 0}.portfolio-lead{display:block}.portfolio-lead p{font-size:14px}.portfolio-lead>a{display:inline-block;margin-top:25px}.portfolio-toolbar{align-items:start;flex-direction:column;gap:15px;margin:25px 0 30px}.site-filters{gap:7px}.site-filters button{font-size:10px;padding:9px 12px}.portfolio-contact{padding:60px 0;margin-top:50px}.portfolio-back{display:block;margin:23px 0 0}.site-status{font-size:8px}.header nav{gap:14px;font-size:10px}.portfolio-page nav a:first-child{display:block}.portfolio-page nav a:nth-child(3){display:none}.placeholder-orbit{font-size:30px}.site-placeholder strong{font-size:34px}}
 @media(max-width:700px){.header nav a[href="#life"]{display:none}}
 @media(prefers-reduced-motion:reduce){.site-preview,.site-shot img,.preview-open{transition:none}}
+
+/* Compact HydroLab feature and newest portfolio card. */
+.hydro-banner.wrap{display:flex;align-items:center;gap:15px;min-height:84px;border:1px solid #47766d;border-radius:8px;background:linear-gradient(100deg,#12312f,#202b27);padding:11px 18px;margin:0 auto 26px;color:var(--ink);transition:border-color .2s,background .2s}
+.hydro-banner:hover,.hydro-banner:focus-visible{border-color:#63e4ca;background:#183c36}
+.hydro-logo{width:46px;height:46px;flex:none;border-radius:10px}
+.hydro-banner-copy{min-width:0;flex:1;display:grid;gap:3px;line-height:1.2}
+.hydro-kicker{font-size:10px!important;letter-spacing:1.15px;color:#63e4ca!important;font-weight:600}
+.hydro-banner-copy strong{font-size:clamp(18px,2.2vw,26px);font-weight:600;letter-spacing:-.4px}
+.hydro-banner-copy>span:last-child{font-size:12px;color:#a6bfb8}
+.hydro-banner-image{width:116px;height:62px;object-fit:contain;background:#eef3f8;border-radius:5px;flex:none}
+.hydro-banner-action{font-size:13px;font-weight:600;color:#63e4ca;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.hydro-site-card .site-shot{background:#eef3f8}
+.hydro-site-card .site-shot img{object-fit:contain;object-position:center}
+@media(max-width:700px){.hydro-banner.wrap{padding:10px 12px;gap:10px;margin-bottom:20px;min-height:74px}.hydro-logo{width:38px;height:38px}.hydro-banner-image{display:none}.hydro-banner-action{font-size:0}.hydro-banner-action span{font-size:22px}.hydro-banner-copy strong{font-size:clamp(16px,4.2vw,21px)}.hydro-banner-copy>span:last-child{font-size:11px}.hydro-kicker{font-size:9px!important;letter-spacing:.5px}}
+@media(prefers-reduced-motion:reduce){.hydro-banner{transition:none}}
