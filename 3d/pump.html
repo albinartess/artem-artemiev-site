@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ГидроЛаб — насосная станция в 3D</title>
+<meta name="description" content="Интерактивная учебная 3D-модель двухнасосной установки повышения давления.">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<link rel="canonical" href="https://artem-artemev.ru/3d/pump.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head><body class="pump-page">
+<header><a class="brand" href="./"><span class="logo"><svg viewBox="0 0 42 42" fill="none"><path d="M21 5 35 13v16l-14 8-14-8V13L21 5Z" stroke="currentColor" stroke-width="2"/><path d="m7 13 14 8 14-8M21 21v16M14 9l14 8v16" stroke="currentColor" stroke-width="1.5"/></svg></span><span>ГИДРО<span class="mint">ЛАБ</span><small>ENGINEERING STUDIO</small></span></a><a class="topmeta" href="/">АРТЕМ АРТЕМЬЕВ / ГЛАВНАЯ</a><a class="download" href="pump-station.glb" download>Скачать GLB <span>↓</span></a></header>
+<main><nav class="modelnav" aria-label="Модели"><a href="./">Все модели</a><a href="meter.html">01 · Водомерный узел</a><a class="current" href="pump.html">02 · Насосная станция</a><a href="itp.html">03 · ИТП</a></nav>
+<section class="intro"><div><p class="eyebrow"><span class="dot"></span> ИНТЕРАКТИВНАЯ ИНЖЕНЕРИЯ</p><h1>Насосная <span>станция.</span></h1><p class="lead">Два параллельных вертикальных многоступенчатых насоса, общий всасывающий и напорный коллекторы. Исследуйте схему и включите анимацию потока.</p></div><div class="spec"><div><small>НАСОСНЫЕ АГРЕГАТЫ</small><strong>2 <i>шт.</i></strong></div><div><small>ДЛИНА МОДЕЛИ</small><strong>2 000 <i>мм</i></strong></div><div><small>СОСТАВ</small><strong>157 <i>деталей</i></strong></div></div></section>
+<section class="workspace">
+<div class="viewer" id="viewer"><div class="vtop"><div><span class="badge"><span class="dot"></span> 3D МОДЕЛЬ</span><div class="vname">Насосная станция / 02</div></div><div class="toggle"><button id="assemble" class="selected">Сборка</button><button id="explode">Разборка</button></div></div>
+<div class="stage" id="stage"><div id="canvas-host"></div><svg id="flow-overlay" aria-hidden="true"></svg><div id="hotspots"></div><div id="fallback" hidden><img src="pump-preview.png" alt="Изометрический вид модели"><p>Для интерактивного режима требуется WebGL.</p></div><div id="loading" role="status">Загрузка модели…</div></div>
+<div class="vbottom"><div class="view-controls" aria-label="Управление видом"><button id="reset" title="Исходный ракурс">⟳ <span>Сброс</span></button><button id="front">Спереди</button><button id="top">Сверху</button><button id="iso" class="selected">3D</button><button id="spin" aria-pressed="false" title="Автовращение">▶ <span>Вращение</span></button><button id="labels" aria-pressed="true" title="Показать метки">Метки</button><button id="flow" aria-pressed="false">Поток воды</button></div><span class="hint">Перетаскивайте · масштабируйте · выбирайте</span></div>
+</div>
+<aside class="panel"><div class="panelhead"><p class="eyebrow">СОСТАВ СТАНЦИИ</p><h2>Состав модели</h2><p>Выберите элемент, чтобы выделить его на схеме.</p></div><div id="parts" class="parts"></div><div class="flow-control"><label for="duty">Условный режим потока</label><select id="duty"><option value="a">Насос 1</option><option value="b">Насос 2</option><option value="both">Оба насоса</option></select><p>Поток показан схематически, не гидравлический расчёт.</p></div><div class="details" aria-live="polite"><div class="detailhead"><span class="eyebrow mint" id="detailnum">03 / НАСОС</span><button id="clear" title="Снять выделение" aria-label="Снять выделение">×</button></div><h3 id="detailtitle">Насос 1</h3><p id="detaildesc">Повышает давление в системе.</p><div class="detailmeta" id="detailmeta">Условная компоновка</div></div></aside>
+</section>
+<section class="footnote"><div><h2>Геометрия, а не картинка.</h2><p>Модель сгенерирована Sculta 0.4.7 из параметрического кода. 157 отдельных тел прошли проверку замкнутости. Геометрия создана специально для демонстрации по условной компоновке, без CAD-файлов изготовителя. Подбор насосов, напоры, расходы, расчёт коллекторов и монтажные требования не проверялись.</p></div><div class="files"><a href="pump-station.sculta" download>Исходник Sculta <span>↓</span></a><a href="pump-preview.png" download>Изометрия PNG <span>↓</span></a></div></section>
+</main><footer><span>ГидроЛаб · демонстрационный проект Артема Артемьева</span><span><a href="./#contact">Обсудить свою 3D-модель</a> · Sculta + Three.js</span></footer>
+<script type="module" src="pump-app.js"></script>
+</body></html>
