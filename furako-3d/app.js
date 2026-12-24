@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {CPU} from './cpu.js';
-import {PRODUCTS,byId,comparisonRows} from './catalog-data.js';
+import {PRODUCTS,byId,comparisonRows} from './catalog-data.js?v=neutral1';
 import {OrbitControls} from './vendor/controls/OrbitControls.js';
 import {RoomEnvironment} from './vendor/environments/RoomEnvironment.js';
 import {GLTFExporter} from './vendor/exporters/GLTFExporter.js';
@@ -274,7 +274,6 @@ function selectProduct(id,move=true){
  $('#specOrigin').textContent=p.drawn?'ИНДИВИДУАЛЬНЫЙ ПРОЕКТ':'ДАННЫЕ КАТАЛОГА';
  if(p.drawn)$('#specTitle').innerHTML='ТОЧНЫЕ РАЗМЕРЫ.<br>НАСТОЯЩИЕ МАТЕРИАЛЫ.';else $('#specTitle').textContent=p.name.toUpperCase();
  $('#specDescription').textContent=p.drawn?'Габариты взяты из сборочного чертежа индивидуальной купели. Модель создана для предварительного просмотра, не заменяет утверждённую рабочую документацию.':'Характеристики взяты с сайта Сибирского завода. Индивидуальные размеры, расположение печи, рамы и аксессуаров требуют согласования. 3D-модель демонстрационная.';
- $('#productSource').href=p.source;$('#productSource').textContent=p.drawn?'Каталог производителя':'Характеристики у производителя';
  $('#specTable').innerHTML=p.drawn?originalContent.spec:comparisonRows.map(([k,v])=>'<div><span>'+k+'</span><b>'+p[v]+'</b></div>').join('');
  $('#constructionGrid').innerHTML=p.drawn?originalContent.construction:[
   ['bowl','◈','Стальная чаша',p.shape+'; нержавеющая сталь, сатинированная поверхность.'],
@@ -316,7 +315,7 @@ function refresh(){
  for(const k of ['stairs','cover','water','hatch'])$('#'+k).checked=S[k];
 }
 function download(blob,name){let href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(href),3000)}
-function configText(){if(!selected.drawn)return ['FURAKO 3D — Предварительная комплектация',selected.name, ...comparisonRows.map(([label,key])=>label+': '+selected[key]),'Отделка: '+WOOD[S.wood].name,'Приступок: '+(S.stairs?'показан':'скрыт'),'Термокрышка: '+(S.cover?'показана':'скрыта'),'RGB-подсветка: '+LIGHT[S.light].name,'Модель по открытым данным, не рабочая документация. Цена и детали по согласованию.','Источник: '+selected.source].join('\n');return ['FURAKO 3D — Предварительная комплектация','Модель CUSTOM 900: Ø1772 × 1165 мм, 900 л, AISI 304 2 мм','Обшивка: лиственница, визуальный оттенок: '+WOOD[S.wood].name,'Приступок: '+(S.stairs?'показан':'скрыт'),'Термокрышка: '+(S.cover?'показана':'скрыта'),'RGB-подсветка: '+LIGHT[S.light].name,'5 подключений G 1″, утепление, съёмный трап','Визуальные параметры предварительные. Стоимость и изготовление согласовываются с производителем.','Каталог: https://sibirzavod.ru/catalog'].join('\n')}
+function configText(){if(!selected.drawn)return ['FURAKO 3D — Предварительная комплектация',selected.name, ...comparisonRows.map(([label,key])=>label+': '+selected[key]),'Отделка: '+WOOD[S.wood].name,'Приступок: '+(S.stairs?'показан':'скрыт'),'Термокрышка: '+(S.cover?'показана':'скрыта'),'RGB-подсветка: '+LIGHT[S.light].name,'Модель по открытым данным, не рабочая документация. Цена и детали по согласованию.'].join('\n');return ['FURAKO 3D — Предварительная комплектация','Модель CUSTOM 900: Ø1772 × 1165 мм, 900 л, AISI 304 2 мм','Обшивка: лиственница, визуальный оттенок: '+WOOD[S.wood].name,'Приступок: '+(S.stairs?'показан':'скрыт'),'Термокрышка: '+(S.cover?'показана':'скрыта'),'RGB-подсветка: '+LIGHT[S.light].name,'5 подключений G 1″, утепление, съёмный трап','Визуальные параметры предварительные. Стоимость и изготовление согласовываются с производителем.'].join('\n')}
 $$('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));$$('[data-wood]').forEach(b=>b.onclick=()=>{S.wood=b.dataset.wood;paintWood()});for(const k of ['stairs','cover','water','hatch'])$('#'+k).onchange=e=>{S[k]=e.target.checked;if(k==='water'&&!S.water)S.light='off';if(k==='cover'&&S.cover){S.mode='assembled';setMode('assembled',false)}refresh()};
 $$('[data-light]').forEach(b=>b.onclick=()=>{if(!S.water&&b.dataset.light!=='off')return;S.light=b.dataset.light;refresh()});
 $('#rotate').onclick=()=>{$('#rotate').classList.toggle('active',S.rotate=!S.rotate);$('#rotate').setAttribute('aria-pressed',String(S.rotate));controls.autoRotate=S.rotate};
