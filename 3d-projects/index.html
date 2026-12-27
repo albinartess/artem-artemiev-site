@@ -17,6 +17,20 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=1">
 <script src="portfolio.js?v=1" defer></script>
+<style>
+/* Compact, optional statistics notice; existing portfolio layout is unchanged. */
+#stats-notice[hidden]{display:none!important}
+#stats-notice{position:fixed;z-index:50;right:16px;bottom:16px;width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:15px 16px;background:#19221c;color:#e4ebe1;border:1px solid #60715e;border-radius:16px;box-shadow:0 8px 30px #0004;font-family:inherit;font-size:14px;line-height:1.5}
+#stats-notice p{margin:0 0 10px;font-size:13px;line-height:1.5}
+#stats-notice a{color:#c5e995;text-decoration:underline}
+.stats-actions{display:flex;gap:8px;flex-wrap:wrap}
+.stats-actions button,#stats-settings{font:inherit;color:inherit;cursor:pointer}
+.stats-actions button{flex:1;min-height:40px;padding:8px 12px;background:#25342a;border:1px solid #90a78a;border-radius:9px;font-weight:600}
+.stats-actions button:focus-visible,#stats-settings:focus-visible{outline:2px solid #c5e995;outline-offset:3px}
+#stats-settings{border:0;background:none;padding:0;text-decoration:underline;font-size:inherit}
+footer{flex-wrap:wrap}
+@media(max-width:680px){#stats-notice{right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:calc(100vw - 24px)}}
+</style>
 </head>
 <body>
 <a class="skip" href="#projects">К проектам</a>
@@ -61,6 +75,52 @@
 <section class="contact"><div><p class="kicker">СОЗДАДИМ ТВОЙ ПРОЕКТ?</p><h2>Нужна интерактивная 3D-модель?</h2><p>Разрабатываю демонстрации, обучающие приложения и конфигураторы для сайтов и бизнеса.</p></div><a class="open" href="/#contact">Обсудить проект <span aria-hidden="true">↗</span></a></section>
 <p class="credits">MuscleLab: анатомическая модель Robin Neubauer / BodyParts3D, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Учебные и демонстрационные материалы.</p>
 </main>
-<footer><span>© 2026 Артем Артемьев</span><a href="/">Личный сайт ↗</a></footer>
+<footer><span>© 2026 Артем Артемьев</span><a href="/">Личный сайт ↗</a><button id="stats-settings" type="button">Настройки статистики</button></footer>
 </div>
+<section id="stats-notice" aria-label="Настройки статистики" hidden>
+<p>Разрешить Яндекс Метрике считать посещения этой страницы и источники переходов? Запись экранов отключена. <a href="https://yandex.ru/support/metrica/ru/code/data-collected" target="_blank" rel="noopener noreferrer">Какие данные собираются</a>.</p>
+<div class="stats-actions"><button id="stats-allow" type="button">Разрешить</button><button id="stats-deny" type="button">Без статистики</button></div>
+</section>
+<script>
+(() => {
+  const id = 113706061;
+  const key = 'artem-3d-statistics-v1';
+  const notice = document.getElementById('stats-notice');
+  const optOut = 'disableYaCounter' + id;
+  let choice = null;
+  try { choice = localStorage.getItem(key); } catch (_) {}
+  let started = false;
+  window[optOut] = true;
+  function start() {
+    if (started) return;
+    started = true;
+    window[optOut] = false;
+    window.ym = window.ym || function() { (window.ym.a = window.ym.a || []).push(arguments); };
+    window.ym.l = Date.now();
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + id;
+    document.head.appendChild(tag);
+    window.ym(id, 'init', {ssr:true, webvisor:false, clickmap:false, trackLinks:false, accurateTrackBounce:false, referrer:document.referrer, url:location.href});
+  }
+  function remember(value) {
+    choice = value;
+    try { localStorage.setItem(key, value); } catch (_) {}
+    notice.hidden = true;
+  }
+  document.getElementById('stats-settings').addEventListener('click', () => {
+    notice.hidden = !notice.hidden;
+    if (!notice.hidden) document.getElementById('stats-allow').focus();
+  });
+  document.getElementById('stats-allow').addEventListener('click', () => {
+    remember('allow'); start();
+  });
+  document.getElementById('stats-deny').addEventListener('click', () => {
+    remember('deny'); window[optOut] = true;
+    if (started) location.reload();
+  });
+  if (choice === 'allow') start();
+  else if (choice !== 'deny') notice.hidden = false;
+})();
+</script>
 </body></html>
